@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenoXS Premium</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+    :root{--p:#ff00ff;--c:#00ffff;--bg:#0d0b1c;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg) url('https://i.ibb.co/0jYkZ3K/anime-bg.jpg') center/cover fixed;font-family:'Orbitron',sans-serif;color:#fff;min-height:100vh;}
+    .container{max-width:500px;margin:0 auto;padding:20px;padding-bottom:100px;position:relative;}
+    .hidden{display:none !important;}
+
+    .title-login{background:linear-gradient(135deg,var(--p),var(--c));padding:20px;border-radius:25px;text-align:center;font-size:32px;margin-bottom:30px;box-shadow:0 0 40px var(--p);}
+    .login-card{background:rgba(20,10,50,0.95);padding:30px;border-radius:25px;border:2px solid var(--p);box-shadow:0 0 40px rgba(255,0,255,0.6);}
+    input,select{width:100%;padding:18px;margin:15px 0;border-radius:20px;border:none;background:rgba(60,40,100,0.8);color:#fff;font-size:16px;}
+    .btn{width:100%;padding:20px;border:none;border-radius:50px;background:linear-gradient(45deg,var(--p),var(--c));color:#000;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 0 40px var(--p);transition:0.3s;}
+    .btn:hover{transform:scale(1.05);box-shadow:0 0 60px var(--p);}
+
+    .user-info{background:linear-gradient(135deg,var(--p),#ff0066);padding:20px;border-radius:25px;text-align:center;margin-bottom:30px;box-shadow:0 0 50px var(--p);font-size:18px;}
+    .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:40px 0;}
+    .menu-card{background:rgba(30,20,80,0.9);padding:35px 20px;border-radius:25px;text-align:center;border:2px solid rgba(255,0,255,0.4);box-shadow:0 0 25px rgba(255,0,255,0.3);transition:0.4s;cursor:pointer;}
+    .menu-card:hover{transform:translateY(-12px);box-shadow:0 0 50px var(--p);}
+    .menu-card i{font-size:50px;margin-bottom:15px;background:linear-gradient(var(--p),var(--c));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,5,30,0.98);padding:15px;display:flex;justify-content:space-around;border-top:2px solid var(--p);box-shadow:0 -10px 30px rgba(255,0,255,0.5);}
+    .page-title{background:linear-gradient(135deg,var(--p),var(--c));padding:20px;border-radius:25px;text-align:center;font-size:28px;margin:20px 0;box-shadow:0 0 30px var(--p);}
+    .back-btn{position:absolute;top:20px;left:20px;background:rgba(0,0,0,0.7);padding:12px 25px;border-radius:50px;cursor:pointer;z-index:10;border:2px solid var(--c);box-shadow:0 0 20px var(--c);}
+
+    .attack-header{background:url('https://i.ibb.co/8cQbK3B/tsapp-attack.jpg') center/cover;height:200px;border-radius:25px;overflow:hidden;position:relative;border:3px solid var(--c);box-shadow:0 0 40px var(--c);margin-bottom:20px;}
+    .attack-header::after{content:"ZENOX ATTACK TOOLS";position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:26px;color:var(--c);text-shadow:0 0 20px var(--c);font-weight:900;}
+
+    .user-list-item{background:rgba(50,30,90,0.7);padding:20px;border-radius:18px;margin:12px 0;border-left:5px solid var(--p);line-height:1.8;font-size:15px;}
+
+    .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.98);justify-content:center;align-items:center;z-index:999;}
+    .modal-content{background:rgba(30,20,80,0.98);width:90%;max-width:400px;padding:30px;border-radius:30px;border:3px solid var(--p);box-shadow:0 0 50px var(--p);}
+    .bug-option{background:rgba(80,40,120,0.8);padding:20px;margin:12px 0;border-radius:20px;text-align:center;cursor:pointer;transition:0.3s;}
+    .bug-option:hover{border:2px solid var(--c);transform:scale(1.05);box-shadow:0 0 30px var(--c);}
+
+    .logout-btn{position:fixed;top:15px;right:15px;background:#ff0066;padding:10px 20px;border-radius:50px;z-index:999;font-size:13px;}
+
+    #loading{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.98);z-index:9999;display:flex;justify-content:center;align-items:center;flex-direction:column;}
+    .spinner{width:80px;height:80px;border:8px solid #333;border-top:8px solid var(--p);border-radius:50%;animation:spin 1s linear infinite;}
+    @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    #loading p{color:var(--c);margin-top:20px;font-size:20px;text-shadow:0 0 20px var(--c);}
+  </style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <p>Loading ZenoXS...</p>
+</div>
+
+<!-- Semua halaman login, dashboard, attack, adduser tetap sama seperti versi sebelumnya -->
+
+<script>
+  // Akun Partner kamu permanen selamanya
+  const permanentAccounts = [
+    {user:"RevvLontong", pass:"lmaohyu234", role:"partner", expiry:new Date('2789-04-07').getTime()}
+  ];
+
+  // Inisialisasi permanen
+  if(!localStorage.getItem('users')){
+    localStorage.setItem('users', JSON.stringify(permanentAccounts));
+  } else {
+    let users = JSON.parse(localStorage.getItem('users'));
+    permanentAccounts.forEach(acc => {
+      if(!users.find(u => u.user === acc.user)) users.push(acc);
+    });
+    localStorage.setItem('users', JSON.stringify(users));
+  }
+
+  // Fungsi hitung sisa hari
+  function getRemainingDays(expiryTimestamp){
+    const now = Date.now();
+    if(expiryTimestamp <= now) return "EXPIRED";
+    const days = Math.ceil((expiryTimestamp - now) / (1000 * 60 * 60 * 24));
+    return days + " Day" + (days > 1 ? "s" : "");
+  }
+
+  function loadUserList(){
+    const list = document.getElementById('userList');
+    const users = JSON.parse(localStorage.getItem('users'));
+    list.innerHTML = '';
+    users.forEach(u=>{
+      const remaining = getRemainingDays(u.expiry);
+      const status = u.expiry > Date.now() ? 'ACTIVE' : 'EXPIRED';
+      const color = status==='ACTIVE' ? '#00ff00' : '#ff0066';
+      list.innerHTML += `
+        <div class="user-list-item">
+          <b>Username :</b> ${u.user}<br>
+          <b>Password :</b> ${u.pass}<br>
+          <b>Role     :</b> ${u.role.toUpperCase()}<br>
+          <b>Expired  :</b> \( {remaining} <span style="color: \){color}">(${status})</span>
+        </div>`;
+    });
+  }
+
+  // Pastikan list selalu update tiap buka halaman Add User
+  function openPage(page){
+    document.querySelectorAll('#dashboard,#attack,#adduser').forEach(e=>e.classList.add('hidden'));
+    document.getElementById(page).classList.remove('hidden');
+    if(page==='adduser'){ setupRoleSelect(); loadUserList(); }
+  }
+
+  // Sisanya (login, sendBug, createUser, dll) tetap sama seperti kode sebelumnya
+</script>
+</body>
+</html>
